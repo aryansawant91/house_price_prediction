@@ -1,0 +1,293 @@
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #fdfaf4;
+  --ink: #1a1612;
+  --ink-muted: #7a6f63;
+  --accent: #c8622a;
+  --accent-light: #f5e4d6;
+  --border: #ddd5c4;
+  --radius: 4px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---- Background Texture ---- */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(200,98,42,0.08) 0%, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(200,98,42,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Layout ---- */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  animation: fadeUp 0.6s ease both;
+}
+
+/* ---- Header ---- */
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header-tag {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ---- Card ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 2.2rem 2.4rem;
+  box-shadow: 0 2px 30px rgba(26,22,18,0.07), 0 0 0 0.5px var(--border);
+}
+
+/* ---- Form ---- */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* ---- Select Wrapper ---- */
+.select-wrapper {
+  position: relative;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+/* ---- Form Row ---- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ---- Stepper ---- */
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stepper input[type="number"] {
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  background: transparent;
+  font-weight: 500;
+  box-shadow: none !important;
+  padding: 0.7rem 0.2rem;
+}
+
+/* hide number spinners */
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.stepper input[type="number"] { -moz-appearance: textfield; }
+
+.step-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.step-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ---- Estimate Button ---- */
+.estimate-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(200,98,42,0.3);
+}
+
+.estimate-btn:hover {
+  background: #b35524;
+  box-shadow: 0 4px 20px rgba(200,98,42,0.4);
+}
+
+.estimate-btn:active {
+  transform: scale(0.98);
+}
+
+.estimate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Result ---- */
+.result {
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  animation: fadeUp 0.4s ease both;
+}
+
+.result-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.result-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.result-note {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* ---- Error ---- */
+.error {
+  margin-top: 1.2rem;
+  padding: 0.75rem 1rem;
+  background: #fdecea;
+  border: 1px solid #f4c1b8;
+  border-radius: var(--radius);
+  color: #b93a27;
+  font-size: 0.85rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+/* ---- Footer ---- */
+.footer {
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Animation ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .card { padding: 1.6rem 1.4rem; }
+  .form-row { grid-template-columns: 1fr; }
+}

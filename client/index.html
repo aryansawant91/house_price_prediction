@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bangalore Home Price Estimator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-texture"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="header-tag">BANGALORE · REAL ESTATE</div>
+      <h1 class="title">Home Price<br/><em>Estimator</em></h1>
+      <p class="subtitle">Enter property details below to get an AI-powered price estimate.</p>
+    </header>
+
+    <div class="card">
+      <form id="prediction-form">
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <div class="select-wrapper">
+            <select id="location" name="location" required>
+              <option value="" disabled selected>Select a location…</option>
+            </select>
+            <span class="select-arrow">↓</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sqft">Total Sq. Ft.</label>
+            <input type="number" id="sqft" name="sqft" placeholder="e.g. 1200" min="100" required />
+          </div>
+          <div class="form-group">
+            <label for="bhk">BHK</label>
+            <div class="stepper" id="bhk-stepper">
+              <button type="button" class="step-btn" data-target="bhk" data-action="dec">−</button>
+              <input type="number" id="bhk" name="bhk" value="2" min="1" max="10" readonly />
+              <button type="button" class="step-btn" data-target="bhk" data-action="inc">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bath">Bathrooms</label>
+            <div class="stepper" id="bath-stepper">
+              <button type="button" class="step-btn" data-target="bath" data-action="dec">−</button>
+              <input type="number" id="bath" name="bath" value="2" min="1" max="10" readonly />
+              <button type="button" class="step-btn" data-target="bath" data-action="inc">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="estimate-btn" id="estimate-btn">
+          <span class="btn-text">Estimate Price</span>
+          <span class="btn-loader" hidden>…</span>
+        </button>
+
+      </form>
+
+      <div class="result" id="result" hidden>
+        <div class="result-label">Estimated Price</div>
+        <div class="result-value" id="result-value">—</div>
+        <div class="result-note">Values in Indian Lakhs (₹)</div>
+      </div>
+
+      <div class="error" id="error-msg" hidden></div>
+    </div>
+
+    <footer class="footer">Predictions are estimates based on historical data.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
